@@ -3,17 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PotongHemat — susunan potong kain untuk penjahit</title>
+<title>KainKU — Susunan potong kain untuk penjahit</title>
 <meta name="claude:search" content="Aplikasi untuk penjahit: isi lebar kain, motif kain (polos, garis, kotak-kotak, motif besar), pilih kemeja atau ukuran custom, lalu dapatkan rekomendasi susunan pola potong yang paling hemat. Menampilkan gambar potongan di atas kain, panjang kain yang dibutuhkan, persen kain terbuang dan estimasi biaya. Mirip marker making atau nesting pola pakaian, tampilan kartu bersih berwarna krem dan biru.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="Assets/Logo.jpeg">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top">
-  <div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M3 17 17 3l4 4L7 21H3z" fill="#e8a317" stroke="#1f2a37" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2" stroke="#1f2a37" stroke-width="1.5" stroke-linecap="round"/></svg></span>
-    <div><h1>PotongHemat</h1><p>Atur potongan, hemat kain.</p></div></div>
+  <div class="brand"><span class="logo"><img src="Assets/Logo.jpeg" alt="Logo KainKU" width="48" height="48"></span>
+    <div><h1>Kain<span style="color:#D32F2F">KU</span></h1><p>Atur potongan, hemat kain.</p></div></div>
 </header>
 
 <main class="layout">
@@ -43,7 +44,15 @@
     </div>
     <div id="imgBox" class="imgbox">
       <label class="upl"><input type="file" id="imgFile" accept="image/*"><span>📷 Upload foto kain</span></label>
-      <img id="imgPrev" alt="Foto motif kain" hidden>
+      <div id="followBox" hidden>
+        <label class="chk"><input type="checkbox" data-k="follow"> <span>Potong ikuti motif <small>(pola utama dipasang tepat di garis tengah dan titik utama motif)</small></span></label>
+        <div class="pvw"><img id="imgPrev" alt="Foto motif kain" hidden><i id="lnV"></i><i id="lnH"></i></div>
+        <label class="f">Garis tengah motif <small>(sumbu simetri, garis tegak)</small><input type="range" data-k="axp" min="0" max="100" step="0.5"></label>
+        <label class="f">Titik utama motif <small>(garis datar, akan jatuh di dada)</small><input type="range" data-k="ayp" min="0" max="100" step="0.5"></label>
+        <label class="chk"><input type="checkbox" data-k="alignExtra"> <span>Lengan dan kantong juga ikut motif <small>(lebih boros kain)</small></span></label>
+        <label class="chk"><input type="checkbox" data-k="sym"> <span>Motif simetris kiri-kanan <small>(depan kiri dan kanan jadi menyambung)</small></span></label>
+        <p class="hint" id="autoNote"></p>
+      </div>
       <p class="hint" id="imgHint" hidden>Pakai foto satu ulangan motif saja (dipotong rapi, tegak lurus). Isi lebar aslinya di kolom "Lebar foto" di atas.</p>
     </div>
     <div class="row2">
@@ -113,6 +122,7 @@
 <footer class="foot">Pola kemeja adalah pola dasar perkiraan. Selalu cek ulang ukuran dan bentuk dengan pola asli Anda sebelum menggunting kain.</footer>
 
 <script src="core.js"></script>
+<script src="view3d.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
