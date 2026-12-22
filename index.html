@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PotongHemat — susunan potong kain untuk penjahit</title>
+<meta name="claude:search" content="Aplikasi untuk penjahit: isi lebar kain, motif kain (polos, garis, kotak-kotak, motif besar), pilih kemeja atau ukuran custom, lalu dapatkan rekomendasi susunan pola potong yang paling hemat. Menampilkan gambar potongan di atas kain, panjang kain yang dibutuhkan, persen kain terbuang dan estimasi biaya. Mirip marker making atau nesting pola pakaian, tampilan kartu bersih berwarna krem dan biru.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M3 17 17 3l4 4L7 21H3z" fill="#e8a317" stroke="#1f2a37" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2" stroke="#1f2a37" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+    <div><h1>PotongHemat</h1><p>Atur potongan, hemat kain.</p></div></div>
+</header>
+
+<main class="layout">
+<section class="inputs" aria-label="Pengaturan">
+
+  <div class="card">
+    <h2><span class="n">1</span> Kain</h2>
+    <div class="row2">
+      <label class="f">Lebar kain
+        <span class="in"><input type="number" inputmode="decimal" data-k="W" min="30" max="400" step="1"><i>cm</i></span></label>
+      <label class="f">Panjang kain yang ada <small>(opsional)</small>
+        <span class="in"><input type="number" inputmode="decimal" data-k="avail" min="0" step="5" placeholder="belum tahu"><i>cm</i></span></label>
+    </div>
+    <div class="chips" id="widthChips" aria-label="Lebar kain umum"></div>
+    <label class="f">Harga kain per meter <small>(opsional)</small>
+      <span class="in"><b>Rp</b><input type="number" inputmode="numeric" data-k="price" min="0" step="1000" placeholder="mis. 45000"></span></label>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">2</span> Motif kain</h2>
+    <div class="seg" id="motifSeg" role="group" aria-label="Motif kain"></div>
+    <p class="hint" id="motifHint"></p>
+    <div class="row2" id="motifExtra">
+      <label class="f"><span id="repLbl">Jarak ulang motif (rapor)</span>
+        <span class="in"><input type="number" inputmode="decimal" data-k="rep" min="1" step="0.5"><i>cm</i></span></label>
+      <label class="chk onewayRow"><input type="checkbox" data-k="oneWay"> <span>Kain searah <small>(bulu, satin, motif ada atas-bawah)</small></span></label>
+    </div>
+    <div id="imgBox" class="imgbox">
+      <label class="upl"><input type="file" id="imgFile" accept="image/*"><span>📷 Upload foto kain</span></label>
+      <img id="imgPrev" alt="Foto motif kain" hidden>
+      <p class="hint" id="imgHint" hidden>Pakai foto satu ulangan motif saja (dipotong rapi, tegak lurus). Isi lebar aslinya di kolom "Lebar foto" di atas.</p>
+    </div>
+    <div class="row2">
+      <label class="f">Warna kain <input type="color" data-k="c1"></label>
+      <label class="f">Warna motif <input type="color" data-k="c2"></label>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">3</span> Pakaian &amp; ukuran</h2>
+    <div class="seg" id="modeSeg" role="group" aria-label="Jenis pakaian">
+      <button type="button" data-set="mode=kemeja">Kemeja</button>
+      <button type="button" data-set="mode=custom">Custom ukuran</button>
+    </div>
+
+    <div id="shirtBox">
+      <div class="seg small" id="sleeveSeg" role="group" aria-label="Lengan">
+        <button type="button" data-set="sleeve=panjang">Lengan panjang</button>
+        <button type="button" data-set="sleeve=pendek">Lengan pendek</button>
+      </div>
+      <div class="f"><span class="lbl">Ukuran cepat</span><div class="chips" id="sizeChips"></div></div>
+      <div class="row3">
+        <label class="f">Lingkar dada <span class="in"><input type="number" inputmode="decimal" data-k="m.C" step="1"><i>cm</i></span></label>
+        <label class="f">Panjang baju <span class="in"><input type="number" inputmode="decimal" data-k="m.L" step="1"><i>cm</i></span></label>
+        <label class="f">Lebar bahu <span class="in"><input type="number" inputmode="decimal" data-k="m.S" step="1"><i>cm</i></span></label>
+        <label class="f">Panjang lengan <span class="in"><input type="number" inputmode="decimal" id="armInput" step="1"><i>cm</i></span></label>
+        <label class="f">Lingkar leher <span class="in"><input type="number" inputmode="decimal" data-k="m.N" step="1"><i>cm</i></span></label>
+        <label class="f">Jumlah baju <span class="in"><input type="number" inputmode="numeric" data-k="sets" min="1" max="10" step="1"><i>pcs</i></span></label>
+      </div>
+      <div class="checks">
+        <label class="chk"><input type="checkbox" data-k="opt.collar"> <span>Kerah</span></label>
+        <label class="chk" id="cuffChk"><input type="checkbox" data-k="opt.cuff"> <span>Manset</span></label>
+        <label class="chk"><input type="checkbox" data-k="opt.pocket"> <span>Kantong dada</span></label>
+      </div>
+    </div>
+
+    <div id="customBox" hidden>
+      <p class="hint">Isi ukuran jadi tiap potongan (tanpa kampuh). Kampuh ditambahkan otomatis.</p>
+      <div id="customRows"></div>
+      <div class="btns">
+        <button type="button" class="ghost" id="addRow">+ Tambah potongan</button>
+        <button type="button" class="ghost" id="sampleRows">Isi contoh rok</button>
+      </div>
+      <label class="f" style="margin-top:10px">Jumlah set <span class="in"><input type="number" inputmode="numeric" data-k="sets" min="1" max="10" step="1"><i>set</i></span></label>
+    </div>
+  </div>
+
+  <details class="card adv">
+    <summary>Pengaturan lanjutan</summary>
+    <div class="row2">
+      <label class="f">Kampuh <span class="in"><input type="number" inputmode="decimal" data-k="seam" min="0" max="5" step="0.5"><i>cm</i></span></label>
+      <label class="f">Jarak antar pola <span class="in"><input type="number" inputmode="decimal" data-k="gap" min="0" max="5" step="0.5"><i>cm</i></span></label>
+      <label class="f">Cadangan susut <span class="in"><input type="number" inputmode="decimal" data-k="shrink" min="0" max="15" step="1"><i>%</i></span></label>
+    </div>
+    <label class="chk"><input type="checkbox" data-k="rot90"> <span>Potongan kecil (manset, kantong, kerah) boleh diputar 90° <small>hanya untuk kain polos</small></span></label>
+  </details>
+
+  <button type="button" class="cta" id="deepBtn">Cari susunan yang lebih hemat lagi</button>
+</section>
+
+<section class="results" id="results" aria-live="polite">
+  <div class="busy" id="busy" hidden><span class="spin"></span><span id="busyTxt">Menghitung susunan…</span></div>
+  <div id="out"></div>
+</section>
+</main>
+
+<footer class="foot">Pola kemeja adalah pola dasar perkiraan. Selalu cek ulang ukuran dan bentuk dengan pola asli Anda sebelum menggunting kain.</footer>
+
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
