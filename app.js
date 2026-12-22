@@ -210,6 +210,7 @@ function draw() {
   out.innerHTML = h;
   $('#exportBox').hidden = false;
   copyText = summary(L, buy);
+  if (S.mode === 'kemeja' && !window.View3D) { const v = $('#v3d'); if (v) v.innerHTML = '<div class="v3msg">Preview 3D belum aktif: file view3d.js tidak ditemukan di folder aplikasi.</div>'; }
   if (S.mode === 'kemeja' && window.View3D) {
     const M = {}; for (const k in S.m) M[k] = num(S.m[k], 0);
     View3D.show($('#v3d'), { pieces: L.pieces, M, short: S.sleeve === 'pendek', W: R.W, H: Math.ceil(L.length) + 2, fabric: { motif: S.motif, rep: R.rl.rep, c1: S.c1, c2: S.c2, img: IMG && IMG.url, imgAsp: IMG && IMG.asp } });
