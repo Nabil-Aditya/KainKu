@@ -133,3 +133,9 @@ button.ghost{font:inherit;font-size:13px;font-weight:600;padding:8px 12px;border
 #followBox{display:grid;gap:10px}
 #followBox[hidden]{display:none}
 #followBox input[type=range]{width:100%;accent-color:var(--acc)}
+
+.ta{width:100%;font:inherit;font-weight:500;padding:9px 10px;border-radius:10px;border:1px solid var(--bd);background:var(--soft);color:var(--ink);resize:vertical;outline:0}
+.ta:focus{border-color:var(--pri);box-shadow:0 0 0 3px var(--pri2)}
+.in input[type=text]{width:100%}
+.xp .cta{flex:1;min-width:160px}
+.xp .ghost{flex:1;min-width:160px;padding:12px}

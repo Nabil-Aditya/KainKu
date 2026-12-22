@@ -116,6 +116,15 @@
 <section class="results" id="results" aria-live="polite">
   <div class="busy" id="busy" hidden><span class="spin"></span><span id="busyTxt">Menghitung susunan…</span></div>
   <div id="out"></div>
+  <div class="panel" id="exportBox" hidden>
+    <h3>Ekspor untuk tukang potong</h3>
+    <div class="row2">
+      <label class="f">Nama pesanan atau pelanggan <span class="in"><input type="text" data-k="orderName" placeholder="mis. Kemeja Pak Budi"></span></label>
+    </div>
+    <label class="f">Catatan tambahan <textarea class="ta" data-k="note" rows="3" placeholder="mis. motif tengah harus pas di dada, sisakan kain 10 cm"></textarea></label>
+    <div class="btns xp"><button type="button" class="cta" id="pdfBtn">Unduh PDF</button><button type="button" class="ghost" id="pngBtn">Unduh gambar (PNG)</button></div>
+    <p class="hint" id="exportMsg">PDF berisi ringkasan, gambar susunan potong, tabel posisi tiap potongan, dan catatan. Gambar PNG cocok dikirim lewat WhatsApp.</p>
+  </div>
 </section>
 </main>
 
